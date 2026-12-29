@@ -1,0 +1,27 @@
+{
+  "name": "reviewa-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Express API ng Reviewa, kumokonekta sa PostgreSQL",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "db:migrate": "node src/db/migrate.js",
+    "db:seed": "node src/db/seeds/index.js",
+    "db:init": "node src/db/migrate.js && node src/db/seeds/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "google-auth-library": "^10.9.1",
+    "multer": "^2.5.0",
+    "nodemailer": "^11.4.1",
+    "pg": "^8.23.1",
+    "unpdf": "^3.1.0"
+  }
+}

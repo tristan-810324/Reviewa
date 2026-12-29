@@ -1,0 +1,751 @@
+/* Design ng mga auth page (login, register, forgot password, reset password).
+   Lahat ng class ay may prefix na "rv-auth" para hindi maapektuhan ang ibang page. */
+
+.rv-auth {
+  --rv-ink: #1f1538;
+  --rv-muted: #6b6480;
+  --rv-purple: #5b3fb0;
+  --rv-purple-dark: #4a2f99;
+  --rv-line: #b7a8e0;
+  --rv-cream: #fbf9f6;
+  --rv-lavender: #e9e2f8;
+  --rv-overlap: 48px; /* Gaano kalayo nakausli ang form panel sa ibabaw ng visual. */
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--rv-cream);
+  color: var(--rv-ink);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Kaliwa: ang eksena ng library, na pinupuno ang buong panel (cover).
+   Ang mascot at tagline ay nakapatong sa ibabaw. Ang container-type ay para ang laki ng text
+   ay sumusunod sa lapad ng panel (cqi units). */
+.rv-auth__visual {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  background-color: var(--rv-lavender);
+  background-image: url("/assets/mascots/Lavender%20library%20nook%20in%20morning%20light.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+/* Logo ng Reviewa sa pinaka-kaliwang itaas ng eksena. */
+.rv-auth__logo {
+  position: absolute;
+  top: 5%;
+  left: 0;
+  width: min(32cqi, 230px);
+  height: auto;
+}
+
+.rv-auth__mascot {
+  position: absolute;
+  top: 18%;
+  left: calc(50% - var(--rv-overlap) / 2);
+  width: 42%;
+  max-width: 360px;
+  height: auto;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 16px 22px rgba(74, 47, 153, 0.18));
+}
+
+.rv-auth__hero {
+  position: absolute;
+  top: 60%;
+  left: 0;
+  right: var(--rv-overlap);
+  padding: 0 6%;
+  text-align: center;
+  color: var(--rv-ink);
+}
+
+.rv-auth__hero h2 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(26px, 5.2cqi, 56px);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.rv-auth__hero p {
+  margin: 10px 0 0;
+  font-size: clamp(13px, 2.2cqi, 20px);
+  color: #3a2d5c;
+}
+
+.rv-auth__hero-bar {
+  display: block;
+  width: 52px;
+  height: 4px;
+  margin: 18px auto 0;
+  border-radius: 2px;
+  background: #f0857a;
+}
+
+/* Kanan: ang form. Bahagyang nakausli sa kaliwa at bilugan ang kanto sa itaas, tulad ng mockup.
+   Nasa kanan ang content kaya nanatiling nasa gitna ng orihinal na column ang form. */
+.rv-auth__panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: calc(var(--rv-overlap) * -1);
+  padding: 48px 32px 48px 80px;
+  background: var(--rv-cream);
+  border-top-left-radius: 64px;
+}
+
+.rv-auth__inner {
+  width: 100%;
+  max-width: 460px;
+}
+
+/* Header ng form: pamagat at subtitle. */
+
+.rv-auth__title {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-align: left;
+  text-wrap: balance;
+  color: var(--rv-ink);
+}
+
+.rv-auth__subtitle {
+  margin: 6px 0 26px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: balance;
+  color: var(--rv-muted);
+}
+
+/* Banayad na pagpasok ng header, at hindi ito gagalaw kung naka-reduce motion ang user. */
+@keyframes rv-auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rv-auth__inner > :nth-child(-n + 3) {
+  animation: rv-auth-rise 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.rv-auth__inner > :nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.rv-auth__inner > :nth-child(3) {
+  animation-delay: 140ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-auth__inner > * {
+    animation: none;
+  }
+}
+
+.rv-auth__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.rv-auth__label {
+  margin: 18px 0 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--rv-ink);
+}
+
+/* Label at link sa iisang hilera (halimbawa: "Password" at "Forgot password?"). */
+/* Google button at divider (naka-disable muna hangga't wala pang Google sign-in). */
+/* Secondary button (Google, "Create an account", "Resend code"): iisa ang itsura para pare-pareho.
+   Malambot na border at anino; umaangat nang kaunti kapag tinutukan. */
+.rv-auth__google,
+.rv-auth__resend-btn {
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  border: 1px solid #d8cff0;
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(31, 21, 56, 0.05);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease,
+    transform 0.2s ease, color 0.2s ease;
+}
+
+/* Google: mas malinaw ang border para mukhang tapos at totoong button, at may hiwalay na G icon. */
+.rv-auth__google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-color: #cdbfef;
+  color: #2b2140;
+  letter-spacing: 0.005em;
+  box-shadow: 0 1px 2px rgba(31, 21, 56, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.rv-auth__google-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.rv-auth__google:hover:not(:disabled),
+.rv-auth__resend-btn:hover:not(:disabled) {
+  border-color: var(--rv-purple);
+  background: #fbf9ff;
+  box-shadow: 0 6px 16px rgba(91, 63, 176, 0.12);
+  transform: translateY(-1px);
+}
+
+.rv-auth__google:active:not(:disabled),
+.rv-auth__resend-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(91, 63, 176, 0.1);
+}
+
+.rv-auth__google:focus-visible,
+.rv-auth__resend-btn:focus-visible {
+  outline: 2px solid var(--rv-purple);
+  outline-offset: 3px;
+}
+
+.rv-auth__google:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-auth__google,
+  .rv-auth__resend-btn {
+    transition: none;
+  }
+
+  .rv-auth__google:hover:not(:disabled),
+  .rv-auth__resend-btn:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+.rv-auth__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 0;
+  font-size: 14px;
+  color: var(--rv-muted);
+}
+
+.rv-auth__divider::before,
+.rv-auth__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rv-line);
+}
+
+.rv-auth__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.rv-auth__label-row .rv-auth__label {
+  margin: 0 0 8px;
+}
+
+.rv-auth__input {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--rv-line);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  color: var(--rv-ink);
+  outline: none;
+}
+
+.rv-auth__input::placeholder {
+  color: #9a93b0;
+}
+
+/* Pinipigilan ang asul na background ng browser kapag auto-fill ang input. */
+.rv-auth__input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  -webkit-text-fill-color: var(--rv-ink);
+}
+
+.rv-auth__input:focus {
+  border-color: var(--rv-purple);
+  box-shadow: 0 0 0 3px rgba(91, 63, 176, 0.15);
+}
+
+/* Email sa subtitle ng OTP page: mas madilim para madaling makita. */
+.rv-auth__subtitle strong {
+  color: var(--rv-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* 6-digit na code (OtpInput.jsx). Bawat digit ay nakaupo sa linya, parang sulat-kamay sa papel.
+   Fraunces ang mga numero para magkapareho ang boses ng title. Gitling sa gitna = dalawang grupo. */
+.rv-auth__otp-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rv-auth__otp-field .rv-auth__label {
+  align-self: stretch;
+  margin: 18px 0 14px;
+  text-align: center;
+}
+
+.rv-auth__otp {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 16px repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.rv-auth__otp-box {
+  width: 100%;
+  height: 60px;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid #cfc3ec;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  color: var(--rv-ink);
+  caret-color: var(--rv-purple);
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.rv-auth__otp-box.is-filled {
+  border-bottom-color: var(--rv-purple);
+}
+
+/* Aktibong slot: tint sa loob at mas malapad na linya, walang box o glow. */
+.rv-auth__otp-box:focus {
+  border-bottom-color: var(--rv-purple);
+  background-color: rgba(91, 63, 176, 0.06);
+}
+
+.rv-auth__otp-box:disabled {
+  opacity: 0.5;
+}
+
+.rv-auth__otp-sep {
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: #cfc3ec;
+}
+
+.rv-auth__otp-hint {
+  margin: 16px 0 0;
+  font-size: 14px;
+  text-align: center;
+  color: var(--rv-muted);
+}
+
+/* "Resend code" button sa ibaba ng form, outlined at full width, kapareho ng footer button. */
+.rv-auth__resend {
+  margin-top: 12px;
+}
+
+.rv-auth__resend-btn {
+  color: var(--rv-purple);
+}
+
+.rv-auth__resend-btn:disabled {
+  color: #9a93b0;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Mobile at tablet: mas malaki ang kahon sa tablet, mas maliit sa maliit na screen. */
+@media (max-width: 860px) {
+  .rv-auth__otp {
+    gap: 6px;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 12px repeat(3, minmax(0, 1fr));
+  }
+
+  .rv-auth__otp-box {
+    height: 48px;
+    font-size: 30px;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 860px) {
+  .rv-auth__otp {
+    gap: 12px;
+    max-width: 380px;
+  }
+
+  .rv-auth__otp-box {
+    height: 66px;
+    font-size: 42px;
+  }
+
+  .rv-auth__resend {
+    font-size: 17px;
+  }
+
+  .rv-auth__resend-btn {
+    font-size: 17px;
+  }
+}
+
+.rv-auth__input-wrap {
+  position: relative;
+}
+
+.rv-auth__input-wrap .rv-auth__input {
+  padding-right: 48px;
+}
+
+.rv-auth__toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--rv-muted);
+  cursor: pointer;
+}
+
+.rv-auth__toggle:hover {
+  color: var(--rv-purple);
+}
+
+.rv-auth__row-end {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.rv-auth__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rv-purple);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rv-auth__link--small {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.rv-auth__link:hover {
+  text-decoration: underline;
+}
+
+.rv-auth__link:focus-visible,
+.rv-auth__submit:focus-visible,
+.rv-auth__toggle:focus-visible {
+  outline: 2px solid var(--rv-purple);
+  outline-offset: 2px;
+}
+
+.rv-auth__submit,
+.rv-auth__ghost {
+  height: 46px;
+  margin-top: 24px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rv-auth__submit {
+  border: 0;
+  background: var(--rv-purple);
+  color: #fff;
+}
+
+.rv-auth__submit:hover {
+  background: var(--rv-purple-dark);
+}
+
+.rv-auth__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.rv-auth__ghost {
+  border: 1px solid var(--rv-line);
+  background: #fff;
+  color: var(--rv-purple);
+}
+
+.rv-auth__ghost:hover {
+  border-color: var(--rv-purple);
+}
+
+.rv-auth__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--rv-muted);
+  cursor: pointer;
+}
+
+.rv-auth__check input {
+  margin-top: 3px;
+  accent-color: var(--rv-purple);
+}
+
+/* Footer ng bawat auth page: hiwalay sa form ng manipis na linya, at nasa gitna. */
+.rv-auth__switch {
+  margin: 26px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #e6dff5;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--rv-muted);
+}
+
+/* Call to action sa footer ("Create an account", "Sign in"): may arrow, walang linya.
+   Kulay at arrow lang ang gumagalaw kapag tinutukan. */
+.rv-auth__link--cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--rv-purple);
+  transition: color 0.15s ease;
+}
+
+.rv-auth__link--cta::after {
+  content: "→";
+  font-weight: 500;
+  transition: transform 0.15s ease;
+}
+
+.rv-auth__link--cta:hover {
+  color: var(--rv-purple-dark);
+  text-decoration: none;
+}
+
+.rv-auth__link--cta:hover::after {
+  transform: translateX(3px);
+}
+
+.rv-auth__link--cta:focus-visible {
+  outline: 2px solid var(--rv-purple);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.rv-auth__note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f4efe2;
+  font-size: 14px;
+  color: #6b5a2e;
+}
+
+.rv-auth__alert {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.rv-auth__alert--error {
+  background: #fdecef;
+  color: #9b1c31;
+}
+
+.rv-auth__alert--success {
+  background: #e8f6ee;
+  color: #1d6b43;
+}
+
+/* Logo sa itaas ng form. Nakatago sa desktop dahil nasa kaliwang panel na ang logo. */
+.rv-auth__mobile-logo {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .rv-auth {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sa maliit na screen, wala ang kaliwang visual kaya ipinapakita ang logo sa itaas ng form. */
+  .rv-auth__mobile-logo {
+    display: block;
+    width: 310px;
+    margin: 0 auto 6px;
+  }
+
+  /* Sa maliit na screen, ang form na lang ang ipinapakita. */
+  .rv-auth__visual {
+    display: none;
+  }
+
+  .rv-auth__panel {
+    margin-left: 0;
+    padding: 36px 22px;
+    border-top-left-radius: 0;
+  }
+
+  .rv-auth__title {
+    font-size: 34px;
+  }
+}
+
+/* Desktop: ang spacing ay sumusunod sa taas ng screen, para kasya ang form nang hindi nag-i-scroll.
+   Kapag maliit ang taas ng screen, babawasan ito hanggang sa minimum. */
+@media (min-width: 861px) {
+  .rv-auth__panel {
+    padding-top: clamp(20px, 4vh, 40px);
+    padding-bottom: clamp(20px, 4vh, 40px);
+  }
+
+  .rv-auth__title {
+    font-size: clamp(34px, 4.6vh, 42px);
+  }
+
+  .rv-auth__subtitle {
+    margin: 4px 0 clamp(14px, 2.6vh, 24px);
+  }
+
+  .rv-auth__google {
+    height: clamp(40px, 5vh, 46px);
+  }
+
+  .rv-auth__divider {
+    margin: clamp(12px, 2vh, 18px) 0 0;
+  }
+
+  .rv-auth__label {
+    margin: clamp(10px, 1.7vh, 16px) 0 6px;
+  }
+
+  .rv-auth__label-row {
+    margin-top: clamp(10px, 1.7vh, 16px);
+  }
+
+  .rv-auth__input {
+    height: clamp(40px, 5vh, 46px);
+  }
+
+  .rv-auth__check {
+    margin-top: clamp(12px, 2vh, 16px);
+  }
+
+  .rv-auth__submit,
+  .rv-auth__ghost {
+    height: clamp(42px, 5vh, 46px);
+    margin-top: clamp(14px, 2.4vh, 22px);
+  }
+
+  .rv-auth__switch {
+    margin-top: clamp(16px, 2.6vh, 24px);
+  }
+}
+
+/* Tablet (iPad): mas malalaking text at control para madaling basahin at pindutin. */
+@media (min-width: 600px) and (max-width: 860px) {
+  .rv-auth__inner {
+    max-width: 520px;
+  }
+
+  .rv-auth__mobile-logo {
+    width: 430px;
+  }
+
+  .rv-auth__title {
+    font-size: 48px;
+  }
+
+  .rv-auth__subtitle {
+    font-size: 18px;
+  }
+
+  .rv-auth__label {
+    font-size: 16px;
+  }
+
+  .rv-auth__input {
+    height: 52px;
+    font-size: 17px;
+  }
+
+  .rv-auth__google,
+  .rv-auth__submit,
+  .rv-auth__ghost {
+    height: 54px;
+    font-size: 17px;
+  }
+
+  .rv-auth__link {
+    font-size: 16px;
+  }
+
+  .rv-auth__switch {
+    font-size: 17px;
+  }
+
+  .rv-auth__note {
+    font-size: 15px;
+  }
+}
