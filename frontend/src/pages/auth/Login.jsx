@@ -48,6 +48,11 @@ export default function Login() {
       const data = await api("/api/auth/google", { method: "POST", body: { code } });
       setUser(data.user);
     } catch (err) {
+      // Wala pang account: dalhin sa sign up, kung saan may 18+ confirmation.
+      if (err.data?.code === "GOOGLE_SIGNUP_REQUIRED") {
+        navigate("/register", { state: { notice: err.message } });
+        return;
+      }
       setError(err.message);
       setBusy(false);
     }

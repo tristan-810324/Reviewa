@@ -144,9 +144,20 @@ export async function signInWithGoogle({ profile, ageConfirmed }) {
 
   if (row) {
     if (row.is_blocked) throw new AppError(403, "This account is blocked. Contact the admin.");
-    if (!row.google_id || !row.email_verified) {
+    if (!row.email_verified) {
+      // Hindi pa napatunayan kung kanino ang email, kaya puwedeng ibang tao ang naglagay ng password.
+      // Burahin ang password at mga OTP: ang may-ari ng Google account lang ang makakapasok.
+      const [claimed] = await query(
+        `update users set google_id = $1, email_verified = true, password_hash = null, name = $2
+         where id = $3 returning *`,
+        [profile.sub, profile.name, row.id],
+      );
+      await deleteCodes(row.id);
+      return toUser(claimed);
+    }
+    if (!row.google_id) {
       const [updated] = await query(
-        "update users set google_id = $1, email_verified = true where id = $2 returning *",
+        "update users set google_id = $1 where id = $2 returning *",
         [profile.sub, row.id],
       );
       return toUser(updated);
@@ -155,7 +166,11 @@ export async function signInWithGoogle({ profile, ageConfirmed }) {
   }
 
   if (!ageConfirmed) {
-    throw new AppError(403, "You must confirm you are 18 or older.");
+    throw new AppError(
+      403,
+      "You don't have a Reviewa account yet. Confirm you are 18 or older, then sign up with Google.",
+      "GOOGLE_SIGNUP_REQUIRED",
+    );
   }
 
   const role = config.adminEmails.includes(profile.email) ? "admin" : "student";

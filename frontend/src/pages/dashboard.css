@@ -1,0 +1,173 @@
+/* Overview page. Lahat ng class dito ay may "ov-" sa unahan para hindi maapektuhan ang ibang page. */
+.ov-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.ov-heading>div{min-width:0}
+.ov-heading h1{font-size:32px;line-height:1.15;letter-spacing:-1px;font-weight:800;overflow-wrap:anywhere}
+.ov-heading p{font-size:16px;color:var(--muted);margin-top:6px}
+.ov-heading .btn{padding:14px 22px;font-size:16px;flex-shrink:0}
+
+/* Banner na may mascot */
+.ov-hero{position:relative;overflow:hidden;display:flex;align-items:center;min-height:216px;padding:26px 40px;margin-bottom:20px;border:1px solid #d9ccf4;border-radius:18px;background:#f1ebfd;box-shadow:var(--shadow)}
+.ov-hero-waves{position:absolute;inset:0;width:100%;height:100%}
+.ov-hero-content{position:relative;z-index:2;max-width:60%}
+.ov-hero-label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;color:var(--purple)}
+.ov-hero h2{margin:10px 0 0;font-size:31px;line-height:1.2;letter-spacing:-.9px;font-weight:800}
+.ov-hero p{margin:7px 0 18px;font-size:16px;line-height:1.5;color:#615c80}
+.ov-hero .btn{padding:13px 24px;font-size:16px}
+.ov-hero-mascot{position:absolute;z-index:1;right:4%;bottom:-8px;height:calc(100% + 4px);width:auto}
+.ov-spark{position:absolute;color:#c3b1ee;line-height:1;font-size:24px;right:37%;top:44%}
+.ov-spark.two{right:5%;top:14%}
+
+/* Tatlong bilang */
+.ov-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.ov-stat{display:flex;align-items:center;gap:18px;min-width:0;padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.ov-stat-icon{display:grid;place-items:center;flex-shrink:0;width:60px;height:60px;border-radius:14px;background:#ece5fc;color:var(--purple)}
+.ov-stat-icon.coral{background:#fdebec;color:#d9636c}
+.ov-stat-icon.green{background:#e8f6f0;color:#2c9a76}
+.ov-stat-icon .icon{width:30px;height:30px}
+.ov-stat small{display:block;font-size:14px;font-weight:600;color:#4d4969}
+.ov-stat strong{display:block;margin:3px 0;font-size:27px;line-height:1.1;font-weight:800;letter-spacing:-.6px}
+.ov-stat p{font-size:13px;color:var(--muted)}
+
+/* Ibaba: mga reviewer at study activity */
+.ov-grid{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(270px,1fr);gap:20px}
+.ov-card{min-width:0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.ov-card h2{font-size:22px;font-weight:780;letter-spacing:-.5px}
+.ov-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+.ov-card-head p{margin-top:5px;font-size:14px;color:var(--muted)}
+.ov-link{display:inline-flex;align-items:center;gap:7px;margin-top:5px;font-size:14px;font-weight:700;color:var(--purple);white-space:nowrap}
+.ov-link:hover{text-decoration:underline}
+.ov-link .icon{width:17px;height:17px}
+
+.ov-docs{display:grid;gap:12px}
+.ov-doc{display:flex;align-items:center;gap:14px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(62,40,120,.08)}
+.ov-doc-icon{display:grid;place-items:center;flex-shrink:0;width:48px;height:54px;border-radius:11px;background:#fdebec}
+.ov-doc-icon svg{width:30px;height:38px}
+.ov-doc-info{flex:1;min-width:0}
+.ov-doc-info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:700}
+.ov-doc-info>span{display:block;margin-top:5px;font-size:13px;color:var(--muted)}
+.ov-doc-actions{display:flex;gap:8px;flex-shrink:0}
+.ov-doc-actions .btn{padding:9px 12px;font-size:13px;gap:6px}
+.btn.ov-soft{background:#f3eefe;border-color:#cfc0f3;color:var(--purple-dark)}
+.btn.ov-soft:hover{background:#e9e0fc}
+
+.ov-activity{display:flex;flex-direction:column}
+.ov-activity-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:16px 0 4px;text-align:center}
+.ov-activity-icon{display:grid}
+.ov-activity-icon .icon{width:46px;height:46px;stroke-width:1.4;color:#9289b6}
+.ov-activity-empty h3{font-size:17px;font-weight:750}
+.ov-activity-empty p{font-size:14px;line-height:1.5;color:var(--muted)}
+.ov-activity-empty .btn{margin-top:7px;padding:10px 20px;border-color:transparent}
+.ov-scores{list-style:none;margin:14px 0 10px;padding:0}
+.ov-scores li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ov-scores div{min-width:0}
+.ov-scores b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:650}
+.ov-scores span{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+.ov-scores strong{font-size:18px;font-weight:780;color:var(--purple)}
+
+@media(max-width:1240px){
+  .ov-doc{flex-wrap:wrap}
+  .ov-doc-info{flex-basis:50%}
+  .ov-doc-actions{width:100%}
+  .ov-doc-actions .btn{flex:1}
+  .ov-stat{padding:15px;gap:13px}
+  .ov-stat-icon{width:50px;height:50px}
+  .ov-hero h2{font-size:27px}
+  .ov-hero-mascot{right:1%;height:88%}
+  .ov-spark{display:none}
+}
+
+/* Tablet at iPad: isang column, may icon ang mga pamagat, at nasa ilalim ng pangalan ang status. */
+@media(min-width:681px) and (max-width:1199px){
+  .ov-heading h1{font-size:30px}
+  .ov-hero{min-height:240px;padding:26px 30px}
+  .ov-hero-content{max-width:52%}
+  .ov-hero h2{font-size:29px}
+  .ov-hero-mascot{right:1%;bottom:0;height:auto;width:min(44%,340px)}
+
+  .ov-stats{gap:12px;margin-bottom:20px}
+  .ov-stat{gap:13px;padding:16px 14px}
+  .ov-stat-icon,.ov-stat-icon.coral,.ov-stat-icon.green{width:44px;height:44px;border-radius:12px;background:#f1ebfd;color:var(--purple)}
+  .ov-stat-icon .icon{width:24px;height:24px}
+  .ov-stat small{font-size:13px}
+  .ov-stat strong{margin:3px 0 0;font-size:25px}
+  .ov-stat p{display:none}
+
+  .ov-grid{grid-template-columns:minmax(0,1fr)}
+  .ov-card{padding:18px 14px 14px}
+  .ov-card h2{display:flex;align-items:center;gap:12px;padding-left:4px;font-size:20px}
+  .ov-card h2 .icon{width:24px;height:24px;color:var(--purple)}
+  .ov-card-head{align-items:center;margin-bottom:14px}
+  .ov-card-head p{display:none}
+  .ov-link{gap:3px;margin-top:0}
+
+  .ov-doc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"icon info actions" "icon status actions";align-items:center;gap:7px 14px;background:#f8f5fe}
+  .ov-doc-icon{grid-area:icon}
+  .ov-doc-info{grid-area:info;align-self:end}
+  .ov-doc-info strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+  .ov-doc .status{grid-area:status;justify-self:start;align-self:start}
+  .ov-doc-actions{grid-area:actions;width:auto}
+  .ov-doc-actions .btn{flex:none}
+  .ov-doc-actions .btn.ov-soft{background:#fff;border-color:#a78ee0}
+
+  .ov-activity-empty{padding:8px 0 10px}
+  .ov-activity-icon .ov-clipboard{width:104px;height:82px}
+  .ov-activity-empty .btn.ov-soft{padding:11px 30px;background:var(--purple);color:#fff}
+  .ov-activity-empty .btn.ov-soft:hover{background:var(--purple-dark)}
+  .ov-activity-list{padding:0 4px 4px}
+}
+
+/* Cellphone: compact na layout. Ang mga section ay walang malaking card; ang laman lang ang may card. */
+@media(max-width:680px){
+  .ov-heading{margin-bottom:18px;gap:12px}
+  .ov-heading h1{font-size:25px;letter-spacing:-.7px}
+  .ov-heading p{margin-top:2px;font-size:15px}
+  /* Mahabang pangalan: maliit na bati sa itaas, tapos ang pangalan sa isang linya. */
+  .ov-heading.long-name h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:21px;line-height:1.3;letter-spacing:-.5px}
+  .ov-heading.long-name small{display:block;font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted)}
+  .ov-heading.long-name p{display:none}
+  .ov-heading .btn{padding:12px 20px;font-size:15px}
+
+  .ov-hero{min-height:104px;padding:16px 18px;margin-bottom:16px;border-radius:14px}
+  .ov-hero-content{max-width:58%}
+  .ov-hero-label,.ov-hero .btn{display:none}
+  .ov-hero h2{margin:0;font-size:20px;letter-spacing:-.5px}
+  .ov-hero p{margin:4px 0 0;font-size:14px;line-height:1.35}
+  .ov-hero-mascot{right:2px;bottom:-4px;height:104px}
+
+  .ov-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-bottom:26px;padding:14px 0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  .ov-stat{flex-direction:row;align-items:flex-start;justify-content:center;gap:8px;padding:0 6px;background:none;border:0;border-radius:0;box-shadow:none}
+  .ov-stat+.ov-stat{border-left:1px solid var(--line)}
+  .ov-stat-icon,.ov-stat-icon.coral,.ov-stat-icon.green{width:20px;height:20px;background:none;color:var(--purple)}
+  .ov-stat-icon .icon{width:20px;height:20px}
+  .ov-stat small{font-size:12px;line-height:20px;white-space:nowrap}
+  .ov-stat strong{margin:2px 0 0;font-size:20px}
+  .ov-stat p{display:none}
+
+  .ov-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .ov-card{padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+  .ov-card h2{font-size:20px}
+  .ov-card-head{align-items:center;margin-bottom:12px}
+  .ov-card-head p{display:none}
+  .ov-link{margin-top:0;text-decoration:underline;text-underline-offset:3px}
+  .ov-doc,.ov-card>.empty,.ov-activity-empty,.ov-activity-list{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  .ov-doc{align-items:flex-start;gap:12px;padding:14px 10px 10px}
+  .ov-doc-info{flex-basis:0}
+  .ov-doc-info strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere;font-size:15px;line-height:1.25}
+  .ov-doc .status.ready::before{content:"\2713";width:auto;height:auto;background:none}
+  .ov-doc-actions .btn{padding:11px 8px;font-size:14px;border-color:transparent}
+
+  .ov-activity h2{margin-bottom:12px}
+  .ov-activity-empty{flex-direction:row;justify-content:flex-start;gap:11px;padding:10px 12px;text-align:left}
+  .ov-activity-icon{place-items:center;flex-shrink:0;width:38px;height:38px;border-radius:10px;background:#f1ebfd}
+  .ov-activity-icon .icon{width:22px;height:22px;stroke-width:1.8;color:var(--purple)}
+  .ov-activity-empty h3{font-size:14px;font-weight:600;color:var(--muted)}
+  .ov-activity-empty p{display:none}
+  .ov-activity-empty .btn.ov-soft{margin:0 0 0 auto;padding:8px 0;gap:3px;background:none;font-size:14px}
+  .ov-activity-list{padding:4px 14px 14px}
+  .ov-scores{margin-top:0}
+}
+
+/* Napakaliit na cellphone: itago ang icon ng mga bilang para magkasya ang text. */
+@media(max-width:350px){
+  .ov-stat-icon{display:none}
+}

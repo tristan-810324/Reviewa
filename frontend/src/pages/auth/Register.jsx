@@ -1,6 +1,6 @@
 // Gumawa ng account. Kapag tama, ang RequireGuest sa App.jsx ang maglilipat sa dashboard.
 import { useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { api } from "../../api/client.js";
 import { AuthLayout, AuthNotice } from "../../components/auth/AuthLayout.jsx";
 import { PasswordInput } from "../../components/auth/PasswordInput.jsx";
@@ -12,9 +12,10 @@ const AGE_MESSAGE = "You must confirm you are 18 or older.";
 
 export default function Register() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { setUser } = useUser();
   const formRef = useRef(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(location.state?.notice ?? "");
   const [busy, setBusy] = useState(false);
 
   function isAgeConfirmed() {

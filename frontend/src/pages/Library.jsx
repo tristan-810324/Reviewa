@@ -1,6 +1,6 @@
 // My Reviewers: listahan ng PDF, upload, retry, at delete.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { api } from "../api/client.js";
 import { formatDate, formatSize } from "../lib/format.js";
 import { Icon } from "../components/ui/Icon.jsx";
@@ -10,6 +10,9 @@ const MAX_MB = 10;
 
 export default function Library() {
   const inputRef = useRef(null);
+  const searchRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
   const [documents, setDocuments] = useState(null);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
@@ -32,6 +35,15 @@ export default function Library() {
   useEffect(() => {
     load();
   }, []);
+
+  // Galing sa ibang page: buksan agad ang upload, o ilagay ang cursor sa search.
+  // Binubura ang state pagkatapos, para hindi maulit kapag ni-refresh ang page.
+  useEffect(() => {
+    if (documents === null || !location.state) return;
+    if (location.state.upload) setDialog({ kind: "upload" });
+    if (location.state.search) searchRef.current?.focus();
+    navigate(location.pathname, { replace: true, state: null });
+  }, [documents, location, navigate]);
 
   const list = useMemo(
     () =>
@@ -130,6 +142,7 @@ export default function Library() {
           <div className="input-wrap">
             <Icon name="search" />
             <input
+              ref={searchRef}
               className="field"
               placeholder="Search reviewers..."
               value={search}

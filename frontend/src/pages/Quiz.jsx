@@ -1,12 +1,13 @@
 // Practice Quiz: gumawa ng quiz mula sa reviewer, sagutin, at tingnan ang resulta.
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../api/client.js";
 import { Icon } from "../components/ui/Icon.jsx";
 
 const LETTERS = ["A", "B", "C", "D"];
 
 export default function Quiz() {
+  const [searchParams] = useSearchParams();
   const [documents, setDocuments] = useState(null);
   const [aiEnabled, setAiEnabled] = useState(false);
   const [loadError, setLoadError] = useState("");
@@ -31,7 +32,9 @@ export default function Quiz() {
       .then(([docs, usage]) => {
         const ready = docs.documents.filter((d) => d.status === "ready");
         setDocuments(ready);
-        setDocId(ready[0]?.id ?? "");
+        // Piliin ang reviewer mula sa URL (?doc=...), o ang una sa listahan.
+        const wanted = ready.find((d) => d.id === searchParams.get("doc")) ?? ready[0];
+        setDocId(wanted?.id ?? "");
         setAiEnabled(usage.aiEnabled);
       })
       .catch((err) => setLoadError(err.message));

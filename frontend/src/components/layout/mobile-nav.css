@@ -1,0 +1,16 @@
+/* Menu sa ibaba. Nakatago sa desktop. Ang --mnav-height ay nasa styles.css. */
+.mnav{display:none}
+@media(max-width:680px){
+  .mnav{display:block}
+  .mnav-bar{position:fixed;z-index:60;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;height:var(--mnav-height);padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(62,40,120,.08)}
+  .mnav-bar a,.mnav-bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding:0;border:0;border-radius:12px;background:none;font-size:12px;font-weight:600;color:#4d4969}
+  .mnav-bar .icon{width:23px;height:23px}
+  .mnav-bar .active{background:#ebe4fc;color:var(--purple-dark);font-weight:700}
+  .mnav-backdrop{position:fixed;inset:0;z-index:55;background:#24223960}
+  .mnav-sheet{position:fixed;z-index:56;left:0;right:0;bottom:var(--mnav-height);display:grid;gap:4px;padding:14px 14px 16px;background:#fff;border-radius:20px 20px 0 0;animation:mnav-up .18s ease-out}
+  .mnav-sheet a,.mnav-sheet button{display:flex;align-items:center;gap:14px;padding:14px;border:0;border-radius:12px;background:none;font-size:15px;font-weight:600;color:var(--ink);text-align:left}
+  .mnav-sheet .active{background:#ebe4fc;color:var(--purple-dark)}
+  .mnav-sheet button{color:var(--red)}
+}
+@keyframes mnav-up{from{transform:translateY(16px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mnav-sheet{animation:none}}
